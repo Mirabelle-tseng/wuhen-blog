@@ -182,7 +182,7 @@ html{touch-action:manipulation}
 <div class="sheet-bg" id="sheetbg" hidden></div><section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><button type="button" class="sh-x" id="shx" aria-label="關閉">×</button><p class="sh-k" id="sh-k"></p><h2 id="sh-t"></h2><div id="sh-b"></div></section><div id="sc2" hidden role="dialog" aria-modal="true" aria-label="小屋"><div class="bg" id="sc2bg"></div><div class="top"><button type="button" id="sc2x">← 回到森林</button><b id="sc2t"></b><span style="width:80px"></span></div><img class="bust" id="sc2p" alt=""><div class="box" id="sc2box"><span class="nm" id="sc2n"></span><p class="tx" id="sc2tx"></p><span class="nx" id="sc2nx">▼ 點一下繼續</span><div class="acts" id="sc2a" hidden><button type="button" class="a1" id="sc2more">看完整介紹</button><button type="button" class="a2" id="sc2back">回到森林</button></div></div></div><p class="legal">本站為衛教資訊，所有療程需經醫師面診評估，效果因個人膚況而異。無痕美學診所｜台北市大安區安和路一段86號2樓<br>© 2026 無痕美學診所 版權所有，翻印必究。未經書面授權，請勿複製、轉載或改作本站內容與設計。</p>
 <script>
 document.querySelectorAll('[data-room]').forEach(a=>a.addEventListener('click',()=>{try{gtag('event','island_forest_click',{room:a.dataset.room})}catch(e){}}));
-const NPC={"xiaoxiang": {"name": "詩晴・護理師", "lines": ["歡迎來逛逛！每棟建築的牌子都可以點。", "IG 和 FB 可以看到診所最近在忙什麼。", "想先了解自己的保養習慣？小測驗只要三題。"]}, "lulu": {"name": "Bella・護理師", "lines": ["出門前記得擦防曬，流汗之後要補擦喔。", "療程後怎麼照顧，請照醫師給的術後說明。", "皮膚有狀況的話，還是要找醫師當面看。"]}, "ashan": {"name": "杜克勞・詹（咖啡師）", "lines": ["我每天都帶柴柴和小白出來散步。", "無痕美學選用杜克勞咖啡，拿鐵或美式，冰熱都可以。", "散完步來杯咖啡，剛剛好。"]}, "meimei": {"name": "米秦・美容師", "lines": ["療程後多久可以上妝，先問過醫師最安心。", "今天水喝夠了嗎？天氣保養站可以記錄喔。", "聖誕節快到了，記得跟重要的人說聲謝謝。"]}},idx={},bub=document.getElementById('bub');let bt;
+const NPC={"xiaoxiang": {"name": "詩晴・護理師", "lines": ["歡迎來逛逛！每棟建築的牌子都可以點。", "IG 和 FB 可以看到診所最近在忙什麼。", "想先了解自己的保養習慣？小測驗只要三題。"]}, "lulu": {"name": "詩晴・護理師", "lines": ["出門前記得擦防曬，流汗之後要補擦喔。", "療程後怎麼照顧，請照醫師給的術後說明。", "皮膚有狀況的話，還是要找醫師當面看。"]}, "ashan": {"name": "杜克勞・詹（咖啡師）", "lines": ["我每天都帶柴柴和小白出來散步。", "無痕美學選用杜克勞咖啡，拿鐵或美式，冰熱都可以。", "散完步來杯咖啡，剛剛好。"]}, "meimei": {"name": "米秦・美容師", "lines": ["療程後多久可以上妝，先問過醫師最安心。", "今天水喝夠了嗎？天氣保養站可以記錄喔。", "聖誕節快到了，記得跟重要的人說聲謝謝。"]}},idx={},bub=document.getElementById('bub');let bt;
 document.querySelectorAll('.npc').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.npc,n=NPC[k];idx[k]=((idx[k]??-1)+1)%n.lines.length;
  document.getElementById('bub-n').textContent=n.name;document.getElementById('bub-t').textContent=n.lines[idx[k]];
  bub.style.top=`calc(${b.style.top} - 5.5%)`;bub.hidden=false;
@@ -194,15 +194,15 @@ document.addEventListener('click',()=>bub.hidden=true);
 const HOUSES={
  ig:{k:'IG 小屋',t:'在 IG 跟我們見面',who:'詩晴・護理師',say:'我每天都會去 IG 小屋看看有沒有新照片！',body:'<p>療程前後的小知識、診所日常、店貓的樣子，都放在 IG。</p>',go:['https://www.instagram.com/wuhen_clinic','ig','到 IG 追蹤 @wuhen_clinic']},
  fb:{k:'FB 小屋',t:'在 FB 粉專聊聊',who:'詩晴・護理師',say:'有什麼想問的，粉專留言也找得到我們。',body:'<p>衛教文章、診所公告和活動資訊，會先放在 FB 粉專。</p>',go:['https://www.facebook.com/share/1BKkoKfUPg/','fb','到 FB 粉專按讚追蹤']},
- blog:{k:'森林書屋',t:'最新衛教文章',who:'Bella・護理師',say:'書架上的書會一直換新，有空就來翻翻。',body:'<ul class="posts" id="posts"><li><small>書架整理中…</small></li></ul>',go:['https://blog.wuhenclinic.tw/blog/','blog','逛整座書屋（健康衛教部落格）']}};
+ blog:{k:'森林書屋',t:'最新衛教文章',who:'詩晴・護理師',say:'書架上的書會一直換新，有空就來翻翻。',body:'<ul class="posts" id="posts"><li><small>書架整理中…</small></li></ul>',go:['https://blog.wuhenclinic.tw/blog/','blog','逛整座書屋（健康衛教部落格）']}};
 
 Object.assign(HOUSES,{
  gate:{k:'森林入口',t:'第一次來森林？',who:'詩晴・護理師',say:'每間小屋的牌子都可以點，慢慢逛，不趕時間。',body:`<p>這是無痕美學島的森林版。小屋裡有診所的 IG、FB、衛教文章，也有咖啡屋、防曬花園和天氣保養站。逛累了，可以回主島看看真正的診所空間。</p><p><strong>來診所：</strong>安和路一段86號2樓，預約制。捷運信義安和站 1 號出口步行 3–5 分鐘（7-11 轉角）。開車可從文昌街205號轉進，中信銀行大樓後方有地下停車場，對面也有平面停車場。</p>`,go:['https://lin.ee/QTZzv7U','line','LINE 預約諮詢']},
  coffee:{k:'杜克勞咖啡屋',t:'無痕美學選用杜克勞咖啡',who:'杜克勞・詹',say:'帶狗狗散完步，來這裡喝杯熱拿鐵剛剛好。',body:`<p>診所裡的咖啡豆，來自詹老闆的杜克勞咖啡。</p><p>來診所時可以點<strong>拿鐵</strong>或<strong>美式</strong>，冰的熱的都可以，跟櫃台說一聲就好。</p><p>想認識詹老闆，可以回主島的咖啡角落找他聊聊。</p>`,go:['/island/','line2','回主島找杜克勞・詹']},
- sun:{k:'防曬花園',t:'Bella 的日常防曬筆記',who:'Bella・護理師',say:'花園裡的花也怕曬過頭，我幫它們搭了小陽傘。',body:`<p>日常防曬可以從這幾件小事開始：</p><ul class="list"><li>出門前 15–30 分鐘擦防曬，量要夠</li><li>流汗、擦汗或長時間在戶外，記得補擦</li><li>陰天也有紫外線，帽子、陽傘、太陽眼鏡一起用</li><li>保濕跟防曬一樣重要，臉乾的時候先補保濕</li></ul><p class="note">做完療程後的防曬和保養方式，請依照醫師給你的術後說明。</p>`,go:['https://blog.wuhenclinic.tw/blog/','blog2','看更多衛教文章']},
- rest:{k:'林間休息屋',t:'回家後怎麼照顧',who:'Bella・護理師',say:'休息屋的椅子很軟，坐一下再走吧。',body:`<p>做完療程回家，最常被問的是：什麼時候可以洗臉、化妝、運動？每個療程不一樣，醫師會依你的狀況說明。</p><p>森林書屋有整理好的術後照顧文章，主島的恢復室也有更完整的說明。</p><p class="note">有任何不舒服，直接打診所電話 02-2755-5673。</p>`,go:['/island/#recovery','line2','到主島恢復室看看']},
+ sun:{k:'防曬花園',t:'詩晴的日常防曬筆記',who:'詩晴・護理師',say:'花園裡的花也怕曬過頭，我幫它們搭了小陽傘。',body:`<p>日常防曬可以從這幾件小事開始：</p><ul class="list"><li>出門前 15–30 分鐘擦防曬，量要夠</li><li>流汗、擦汗或長時間在戶外，記得補擦</li><li>陰天也有紫外線，帽子、陽傘、太陽眼鏡一起用</li><li>保濕跟防曬一樣重要，臉乾的時候先補保濕</li></ul><p class="note">做完療程後的防曬和保養方式，請依照醫師給你的術後說明。</p>`,go:['https://blog.wuhenclinic.tw/blog/','blog2','看更多衛教文章']},
+ rest:{k:'林間休息屋',t:'回家後怎麼照顧',who:'詩晴・護理師',say:'休息屋的椅子很軟，坐一下再走吧。',body:`<p>做完療程回家，最常被問的是：什麼時候可以洗臉、化妝、運動？每個療程不一樣，醫師會依你的狀況說明。</p><p>森林書屋有整理好的術後照顧文章，主島的恢復室也有更完整的說明。</p><p class="note">有任何不舒服，直接打診所電話 02-2755-5673。</p>`,go:['/island/#recovery','line2','到主島恢復室看看']},
  animal:{k:'狗狗小屋',t:'森林裡的狗狗',who:'杜克勞・詹',say:'我每天帶柴柴和小白出來散步，牠們聽到腳步聲就會跑來門口，尾巴搖不停。',body:`<p>主島有貓店員，森林這邊則是狗狗的地盤。狗狗小屋住著詹老闆帶來散步的柴柴和小白，最喜歡在瀑布邊玩水，玩累了就趴在小屋門口曬太陽。</p><p>想看菀玲醫師的店貓，主島的貓咖區有四隻貓店員在等你。</p>`,go:['/island/#cats','line2','到主島貓咖區看貓']},
- water:{k:'天氣風車',t:'台北今天，怎麼保養？',who:'Bella・護理師',say:'我每天出門前都先看天氣，再決定今天怎麼保養。',body:`<div id="wx" class="wx"><p class="note">正在讀取台北今天的天氣…</p></div>`,init:initWx},
+ water:{k:'天氣風車',t:'台北今天，怎麼保養？',who:'詩晴・護理師',say:'我每天出門前都先看天氣，再決定今天怎麼保養。',body:`<div id="wx" class="wx"><p class="note">正在讀取台北今天的天氣…</p></div>`,init:initWx},
  quiz:{k:'樹屋測驗',t:'你的保養習慣像哪一種樹？',who:'詩晴・護理師',say:'答三題就知道！我自己是松樹型的。',body:'<div id="quiz"></div>',init:initQuiz}
 });
 
@@ -220,15 +220,15 @@ async function wxGet(){try{const c=JSON.parse(sessionStorage.getItem('wh-wx2')||
  const d={wind:w.current.wind_speed_10m,t:w.current.temperature_2m,h:w.current.relative_humidity_2m,c:w.current.weather_code,tmax:w.daily.temperature_2m_max,tmin:w.daily.temperature_2m_min,uv:w.daily.uv_index_max,rain:w.daily.precipitation_probability_max,aqi:q&&q.current?q.current.us_aqi:null};
  try{sessionStorage.setItem('wh-wx2',JSON.stringify({t:Date.now(),d}))}catch(_){}return d}
 function wxTips(d){const L=[],uv=d.uv[0];
- L.push(['bella','Bella・護理師',uv>=8?'今天紫外線很強，出門前擦好防曬、帶陽傘，在戶外記得補擦。':uv>=6?'今天紫外線偏高，出門記得擦防曬，中午盡量待在陰涼處。':uv>=3?'紫外線中等，出門還是要擦防曬喔。':'紫外線不高，但出門前的防曬還是別省。']);
+ L.push(['shiqing','詩晴・護理師',uv>=8?'今天紫外線很強，出門前擦好防曬、帶陽傘，在戶外記得補擦。':uv>=6?'今天紫外線偏高，出門記得擦防曬，中午盡量待在陰涼處。':uv>=3?'紫外線中等，出門還是要擦防曬喔。':'紫外線不高，但出門前的防曬還是別省。']);
  if(d.rain[0]>=60||(d.c>=51&&d.c<=82))L.push(['shiqing','詩晴・護理師','今天可能會下雨，記得帶傘。陰天也有紫外線，防曬照擦。']);
  if(d.h<60)L.push(['miqin','米秦・美容師','空氣有點乾，冷氣房會更乾，記得多喝水、加強保濕。']);
  else if(d.h>=80)L.push(['miqin','米秦・美容師','今天比較潮濕，清潔要確實，保養品可以選清爽一點的。']);
  if(d.tmin[0]<=15)L.push(['shiqing','詩晴・護理師','天氣冷，洗臉水溫溫的就好，太燙容易讓臉變乾。']);
- if(d.tmax[0]>=30)L.push(['bella','Bella・護理師','天氣熱流汗多，水要喝夠，流汗後防曬記得補擦。']);
+ if(d.tmax[0]>=30)L.push(['shiqing','詩晴・護理師','天氣熱流汗多，水要喝夠，流汗後防曬記得補擦。']);
  if(d.aqi!=null&&d.aqi>100)L.push(['miqin','米秦・美容師','空氣品質不太好，外出可以戴口罩，回家先把臉洗乾淨。']);
  const dT=d.tmin[1]-d.tmin[0];if(dT<=-4)L.push(['zhan','杜克勞・詹','明天會變冷喔，出門多帶件外套，來杯熱拿鐵暖暖身。']);
- else if(d.uv[1]>=8&&uv<8)L.push(['bella','Bella・護理師','明天紫外線會變強，防曬和陽傘先準備好。']);
+ else if(d.uv[1]>=8&&uv<8)L.push(['shiqing','詩晴・護理師','明天紫外線會變強，防曬和陽傘先準備好。']);
  L.push(['xiaojin','小進・美編',(d.rain[0]>=60||(d.c>=51&&d.c<=82))?'天氣預報說今天會下雨，但遇見妳的機率是百分之百。':`今天紫外線指數 ${Math.round(uv)}，但妳的笑容指數已經破表了。`]);
  return L}
 async function initWx(){const el=document.getElementById('wx');if(!el)return;
@@ -238,7 +238,7 @@ async function initWx(){const el=document.getElementById('wx');if(!el)return;
   el.innerHTML=`<div class="wx-now"><span class="wx-ic">${ic}</span><div><b>${Math.round(d.t)}°C</b>　${lb}<small>今天 ${Math.round(d.tmin[0])}～${Math.round(d.tmax[0])}°C・降雨機率 ${d.rain[0]??'—'}%</small></div></div>
   <div class="wx-grid"><div><small>風速</small><b>${Math.round(d.wind??0)}</b><i>km/h</i></div><div><small>濕度</small><b>${Math.round(d.h)}%</b></div><div><small>紫外線</small><b>${Math.round(d.uv[0])}</b><i>${UVL(d.uv[0])}</i></div><div><small>空氣品質</small><b>${d.aqi??'—'}</b><i>${AQL(d.aqi)}</i></div></div>${termH}${tips}<p class="wx-src">台北市大安區・資料來源 Open-Meteo，約每小時更新。以上是一般生活保養提醒，療程後請依醫師的術後說明。</p>`;
   try{gtag('event','island_forest_weather',{uv:Math.round(d.uv[0])})}catch(_){}
- }catch(e){el.innerHTML=`${termH}<div class="wx-say"><img src="${AV}bella.webp?v=2" alt=""><div><b>Bella・護理師</b>天氣資料暫時讀不到。不管晴天雨天，出門擦防曬、記得補水，都不會錯。</div></div>`}}
+ }catch(e){el.innerHTML=`${termH}<div class="wx-say"><img src="${AV}shiqing.webp?v=2" alt=""><div><b>詩晴・護理師</b>天氣資料暫時讀不到。不管晴天雨天，出門擦防曬、記得補水，都不會錯。</div></div>`}}
 function initWater(){const key='wh-water-'+new Date().toISOString().slice(0,10);let n=0;try{n=+localStorage.getItem(key)||0}catch(e){}
  const box=document.getElementById('drops'),msg=document.getElementById('dropmsg');
  const draw=()=>{box.innerHTML=Array.from({length:8},(_,i)=>`<button type="button" class="drop ${i<n?'on':''}" aria-label="第${i+1}杯">💧</button>`).join('');msg.textContent=n>=8?'今天的八杯水完成了，明天再來！':`今天喝了 ${n} 杯水`;
@@ -311,14 +311,14 @@ const IZ={z:1,tx:0,ty:0};
 
 /* ---- forest house scenes (interior + bust + dialogue) ---- */
 (function(){const C='/island/palace/chars/',IMG='/island/forest/forest-3600.webp',IW=2400,IH=1626,ROOMBG='/island/forest/rooms/';
- const P={shiqing:'詩晴・護理師',bella:'Bella・護理師',zhan:'杜克勞・詹（咖啡師）',miqin:'米秦・美容師',xiangyu:'祥毓・美容師',xiaojin:'小進・美編'};
+ const P={shiqing:'詩晴・護理師',bella:'詩晴・護理師',zhan:'杜克勞・詹（咖啡師）',miqin:'米秦・美容師',xiangyu:'祥毓・美容師',xiaojin:'小進・美編'};
  const SC={
   gate:{t:'森林入口',l:[['shiqing','歡迎來到森林版！點小屋的牌子，就能進去看看。'],['shiqing','這裡有 IG、FB、衛教文章、咖啡屋和小測驗，風車還能看台北今天的天氣。'],['shiqing','想看診所真正的八個空間，可以回主島逛逛。']]},
   ig:{t:'IG 小屋',l:[['miqin','這裡是 IG 小屋。診所日常、療程小知識都會放在 IG。'],['miqin','追蹤 @wuhen_clinic，新貼文就不會錯過。']]},
   fb:{t:'FB 小屋',l:[['shiqing','FB 小屋到了。衛教文章和診所公告，會先放在粉專。'],['shiqing','有想問的事，也可以在粉專留言給我們。']]},
-  blog:{t:'森林書屋',l:[['bella','書屋的書架上，都是我們整理好的衛教文章。'],['bella','文章會一直更新，有空就來翻翻。']]},
+  blog:{t:'森林書屋',l:[['shiqing','書屋的書架上，都是我們整理好的衛教文章。'],['shiqing','文章會一直更新，有空就來翻翻。']]},
   coffee:{t:'杜克勞咖啡屋',l:[['zhan','歡迎來我的森林咖啡屋。'],['zhan','無痕美學選用杜克勞咖啡，診所的豆子就是從我這裡來的。'],['zhan','來診所的時候，拿鐵或美式都可以點，冰的熱的跟櫃台說一聲就好。']]},
-  sun:{t:'防曬花園',l:[['bella','花園裡的花也怕曬過頭，所以我幫它們搭了小陽傘。'],['bella','出門前擦好防曬，流汗或擦汗之後記得補擦。陰天也有紫外線喔。']]},
+  sun:{t:'防曬花園',l:[['shiqing','花園裡的花也怕曬過頭，所以我幫它們搭了小陽傘。'],['shiqing','出門前擦好防曬，流汗或擦汗之後記得補擦。陰天也有紫外線喔。']]},
   rest:{t:'林間休息屋',l:[['xiangyu','走累了嗎？休息屋的椅子很軟，坐一下再走吧。'],['xiangyu','療程後回家怎麼照顧，每個療程不一樣，請照醫師給的術後說明。'],['xiangyu','有任何不舒服，直接打診所電話 02‑2755‑5673。']]},
   quiz:{t:'樹屋測驗',l:[['miqin','樹屋上有個小測驗，三題就知道你的保養習慣像哪一種樹。'],['miqin','這是好玩的小測驗，不是皮膚檢測喔。']]},
   animal:{t:'狗狗小屋',l:[['zhan','這是柴柴和小白的家，我每天都帶牠們出來散步。'],['zhan','牠們最喜歡在瀑布邊玩水，玩累了就趴在門口曬太陽。']]}};
@@ -346,7 +346,6 @@ const sc=document.getElementById('sc'),ctr=()=>{sc.scrollLeft=(sc.scrollWidth-sc
  const K=1.2,P=(a)=>a.map(([x,y])=>[x*K,y*K]);
  const WALK=[
   {id:'xiaoxiang',img:'walk_shiqing.webp',ar:0.5264,path:P([[470,805],[560,792],[650,805]]),speed:20},
-  {id:'lulu',img:'walk_bella.webp?v=2',ar:0.5944,path:P([[700,772],[800,760],[905,778]]),speed:20},
   {id:'ashan',img:'walk_zhan.webp',ar:0.5111,path:P([[700,848],[820,840],[950,822]]),speed:24},
   {id:'meimei',img:'walk_miqin.webp',ar:0.5194,path:P([[1020,650],[1085,610],[1150,580]]),speed:16}];
  const DOGS=[
