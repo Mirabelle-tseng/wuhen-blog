@@ -1,0 +1,65 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+const LINE = 'https://lin.ee/QTZzv7U';
+const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('無痕美學診所 台北市大安區安和路一段86號2樓');
+---
+
+<!doctype html>
+<html lang="zh-TW">
+	<head>
+		<BaseHead
+			title="預約看診｜無痕美學診所"
+			description="無痕美學診所採預約制。用 LINE 或電話 02-2755-5673 預約，台北市大安區安和路一段86號2樓，捷運信義安和站1號出口步行約3到5分鐘。"
+		/>
+		<style>
+			main { width: 560px; max-width: calc(100% - 2em); margin: 0 auto; padding: 2.4em 1em 4em; }
+			h1 { font-size: 2rem; text-align: center; margin: 0 0 0.5rem; letter-spacing: 0; }
+			.lead { text-align: center; margin: 0 0 1.8rem; }
+			.btn { display: flex; align-items: center; justify-content: center; min-height: 64px; border-radius: 14px; font-size: 1.25rem; font-weight: 700; text-decoration: none; margin-bottom: 0.9rem; }
+			.line { background: #0e335f; color: #fff; }
+			.line:hover { background: #0a2747; color: #fff; }
+			.tel { border: 2px solid #0e335f; color: #0e335f; background: #fff; }
+			.btn:focus-visible { outline: 3px solid #b08d57; outline-offset: 3px; }
+			.notice { background: #f2ede6; border-radius: 12px; padding: 0.9rem 1.1rem; margin: 1.4rem 0 0; }
+			h2 { font-size: 1.25rem; margin: 2.2rem 0 0.7rem; }
+			ul, ol { margin: 0; padding-left: 1.3rem; }
+			li { margin-bottom: 0.45rem; }
+			footer { text-align: center; padding: 2rem 1rem 3rem; font-size: 0.9rem; }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>預約看診</h1>
+			<p class="lead">本診所採預約制，請先約好時間。</p>
+			<a class="btn line" href={LINE} data-book="line">用 LINE 預約</a>
+			<a class="btn tel" href="tel:+886227555673" data-book="phone">打電話預約 02-2755-5673</a>
+			<p class="notice" id="cny"><strong>春節休診：</strong>2/5（五）到 2/11（四）休診，2/12（五）恢復看診。</p>
+
+			<h2>預約時請告訴我們</h2>
+			<ol>
+				<li>你的稱呼</li>
+				<li>方便的日期和時段</li>
+				<li>幾個人一起來（可以帶朋友，先告訴我們人數就好）</li>
+			</ol>
+
+			<h2>看診時間</h2>
+			<p>週一到週六 10:00–18:00，週日公休</p>
+
+			<h2>怎麼來</h2>
+			<ul>
+				<li><a href={MAP} target="_blank" rel="noopener noreferrer">台北市大安區安和路一段86號2樓（開啟地圖）</a></li>
+				<li>捷運：信義安和站 1 號出口，步行約 3 到 5 分鐘，在 7-11 轉角</li>
+				<li>開車：從文昌街 205 號轉進來，中信銀行大樓後方有地下停車場，對面也有平面停車場</li>
+			</ul>
+		</main>
+		<footer>&copy; {new Date().getFullYear()} 無痕美學診所</footer>
+		<script is:inline>
+			if (Date.now() >= Date.parse('2027-02-12T00:00:00+08:00')) document.getElementById('cny').remove();
+			document.querySelectorAll('[data-book]').forEach(function (a) {
+				a.addEventListener('click', function () { if (window.gtag) gtag('event', 'booking_click', { method: a.dataset.book }); });
+			});
+		</script>
+	</body>
+</html>
