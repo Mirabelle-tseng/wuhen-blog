@@ -54,13 +54,6 @@ h3 {
 	font-family: var(--font-serif);
 	font-weight: 600;
 }
-.prose h2,
-.prose h3 {
-	margin-top: 2.75rem;
-}
-.prose h2 + h3 {
-	margin-top: 0.6rem;
-}
 h1 {
 	font-size: 3.052em;
 }
@@ -90,9 +83,6 @@ a:hover {
 p {
 	margin-bottom: 1.3em;
 }
-.prose p {
-	margin-bottom: 2.2em;
-}
 textarea {
 	width: 100%;
 	font-size: 16px;
@@ -120,10 +110,6 @@ th {
 }
 tbody tr:nth-child(even) td {
 	background: rgba(var(--gray-light), 0.25);
-}
-.prose table {
-	display: block;
-	overflow-x: auto;
 }
 img {
 	max-width: 100%;
@@ -166,6 +152,90 @@ hr {
 	}
 	main {
 		padding: 1em;
+	}
+}
+
+/* 文章內文排版（只作用於 .prose，不影響首頁與其他頁面） */
+.prose {
+	font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+	font-size: 18px;
+	line-height: 1.9;
+	letter-spacing: 0.02em;
+	line-break: strict;
+}
+.prose p {
+	margin: 0 0 1.4em;
+	text-wrap: pretty;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+	line-height: 1.45;
+	letter-spacing: 0.02em;
+	text-wrap: balance;
+}
+.prose h2 {
+	margin: 2.2em 0 0.8em;
+	font-size: 1.55em;
+	font-weight: 700;
+}
+.prose h3 {
+	margin: 1.9em 0 0.6em;
+	font-size: 1.25em;
+	font-weight: 700;
+}
+.prose h4 {
+	margin: 1.6em 0 0.5em;
+	font-size: 1.1em;
+}
+.prose h2 + h3 {
+	margin-top: 0;
+}
+.prose > ul,
+.prose > ol {
+	margin: 0 0 1.6em;
+	padding-left: 1.5em;
+}
+.prose > :is(ul, ol) li {
+	margin-bottom: 0.5em;
+	padding-left: 0.2em;
+}
+.prose > :is(ul, ol) li::marker {
+	color: var(--accent);
+}
+.prose a {
+	text-underline-offset: 0.25em;
+	text-decoration-thickness: 1px;
+}
+.prose blockquote {
+	margin: 1.8em 0;
+	font-size: 0.95em;
+}
+.prose blockquote p:last-child {
+	margin-bottom: 0;
+}
+.prose > hr {
+	margin: 2.8em 0;
+}
+.prose table {
+	display: block;
+	overflow-x: auto;
+	font-size: 0.9em;
+	line-height: 1.7;
+}
+.prose :is(th, td) {
+	min-width: 6em;
+}
+@media (max-width: 720px) {
+	.prose {
+		font-size: 17px;
+		line-height: 1.85;
+	}
+	.prose h2 {
+		font-size: 1.4em;
+	}
+	.prose h3 {
+		font-size: 1.2em;
 	}
 }
 

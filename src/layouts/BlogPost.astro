@@ -20,6 +20,14 @@ const relatedPosts = (await getCollection('blog'))
 	.filter((post) => post.id !== slug)
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 3);
+
+// 標題只在詞與詞之間換行：搭配 word-break: keep-all，在相鄰的詞之間插入 <wbr>
+const titleSegments = [...new Intl.Segmenter('zh-TW', { granularity: 'word' }).segment(title)].map(
+	({ segment, isWordLike }, i, all) => ({
+		segment,
+		breakBefore: i > 0 && isWordLike && all[i - 1].isWordLike,
+	}),
+);
 ---
 
 <html lang="zh-TW">
@@ -41,32 +49,41 @@ const relatedPosts = (await getCollection('blog'))
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 720px;
+				width: 700px;
+				box-sizing: border-box;
 				max-width: calc(100% - 2em);
 				margin: auto;
 				padding: 1em;
 				color: rgb(var(--gray-dark));
 			}
 			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
+				margin-bottom: 2.2em;
+				padding-top: 1.5em;
 				text-align: center;
-				line-height: 1;
 			}
 			.title h1 {
-				margin: 0 0 0.5em 0;
-				line-height: 1.3;
+				margin: 0 0 0.8em;
+				font-size: 2.1em;
+				font-weight: 700;
+				line-height: 1.45;
+				letter-spacing: 0.02em;
 				text-wrap: balance;
 				word-break: keep-all;
 				overflow-wrap: anywhere;
 			}
 			@media (max-width: 720px) {
-				.title h1 { font-size: 1.9em; }
+				.title h1 {
+					font-size: 1.6em;
+				}
+				.prose {
+					max-width: 100%;
+					padding: 1em 0.4em;
+				}
 			}
-			.prose :global(h2), .prose :global(h3) { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
 			.date {
-				margin-bottom: 0.5em;
+				margin-bottom: 0.8em;
 				color: rgb(var(--gray));
+				font-size: 0.85em;
 			}
 			.last-updated-on {
 				font-style: italic;
@@ -96,7 +113,7 @@ const relatedPosts = (await getCollection('blog'))
 								)
 							}
 						</div>
-						<h1>{title}</h1>
+						<h1>{titleSegments.map(({ segment, breakBefore }) => <>{breakBefore && <wbr />}{segment}</>)}</h1>
 						<hr />
 					</div>
 					<slot />
