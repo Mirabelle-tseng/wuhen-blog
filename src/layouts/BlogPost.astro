@@ -32,7 +32,12 @@ const titleSegments = [...new Intl.Segmenter('zh-TW', { granularity: 'word' }).s
 
 <html lang="zh-TW">
 	<head>
-		<BaseHead title={title} description={description} image={ogImage ?? heroImage} />
+		<BaseHead
+			title={title}
+			description={description}
+			image={ogImage ?? heroImage}
+			article={{ published: pubDate, modified: updatedDate }}
+		/>
 		<style>
 			main {
 				width: calc(100% - 2em);

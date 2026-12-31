@@ -1,0 +1,21 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="zh-TW">
+	<head>
+		<BaseHead title="找不到這一頁" description="這個網址沒有內容，可以回到衛教文章列表。" noindex />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>找不到這一頁</h1>
+			<p>網址可能打錯，或文章已經移動。</p>
+			<p><a href="/blog/">看所有衛教文章</a>　<a href="/">回首頁</a></p>
+		</main>
+		<Footer />
+	</body>
+</html>

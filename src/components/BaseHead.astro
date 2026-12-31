@@ -11,11 +11,71 @@ interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	article?: { published: Date; modified?: Date };
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image = FallbackImage, article, noindex } = Astro.props;
+
+// 結構化資料：讓 Google 與 AI 搜尋讀懂「這是哪一間診所、這篇是誰寫的」
+const clinicId = new URL('/#clinic', Astro.site).toString();
+const graph: Record<string, unknown>[] = [
+	{
+		'@type': 'MedicalClinic',
+		'@id': clinicId,
+		name: '無痕美學診所',
+		alternateName: 'W.L Aesthetics',
+		url: 'https://www.wuhenclinic.tw/',
+		telephone: '+886-2-2755-5673',
+		logo: new URL('/favicon-512.png', Astro.site).toString(),
+		image: new URL('/favicon-512.png', Astro.site).toString(),
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: '安和路一段86號2樓',
+			addressLocality: '大安區',
+			addressRegion: '台北市',
+			postalCode: '106',
+			addressCountry: 'TW',
+		},
+		openingHoursSpecification: {
+			'@type': 'OpeningHoursSpecification',
+			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+			opens: '10:00',
+			closes: '18:00',
+		},
+		sameAs: [
+			'https://www.instagram.com/wuhen_clinic/',
+			'https://www.threads.com/@wuhen_clinic',
+			'https://www.youtube.com/@WUHEN02',
+			'https://www.tiktok.com/@wuhen.clinic',
+		],
+	},
+	{
+		'@type': 'WebSite',
+		'@id': new URL('/#website', Astro.site).toString(),
+		name: '無痕美學診所 衛教部落格',
+		url: new URL('/', Astro.site).toString(),
+		inLanguage: 'zh-TW',
+		publisher: { '@id': clinicId },
+	},
+];
+if (article) {
+	graph.push({
+		'@type': 'BlogPosting',
+		headline: title,
+		description,
+		mainEntityOfPage: canonicalURL.toString(),
+		image: new URL(image.src, Astro.site).toString(),
+		datePublished: article.published.toISOString(),
+		dateModified: (article.modified ?? article.published).toISOString(),
+		inLanguage: 'zh-TW',
+		author: { '@id': clinicId },
+		publisher: { '@id': clinicId },
+	});
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 
 <!-- Global Metadata -->
@@ -51,8 +111,11 @@ const { title, description, image = FallbackImage } = Astro.props;
 <title>{title}</title>
 <meta name="description" content={description} />
 
+{noindex && <meta name="robots" content="noindex" />}
+<script is:inline type="application/ld+json" set:html={jsonLd} />
+
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

@@ -1,7 +1,8 @@
 ---
-title: "醫美療程後多久可以化妝？上妝時機與補妝注意事項"
-description: "做完療程後還有行程，可以馬上上妝嗎？本文整理電波音波等能量設備、雷射與光療、注射療程後的上妝原則，以及補妝的衛生細節。"
+title: "做完醫美多久可以化妝？電波音波、雷射、注射後的上妝時機"
+description: "有傷口、結痂、紅腫就先不要上妝；注射點當天先不上妝。用一張表看懂電波音波、雷射、注射後什麼時候可以化妝，以及補妝要注意的 5 件事。"
 pubDate: 2026-11-02
+updatedDate: 2027-01-01
 heroImage: '../../assets/makeup-after-treatment.png'
 heroImageAlt: '無痕美學島插畫：診所化妝間'
 ogImage: '../../assets/makeup-after-treatment.png'
